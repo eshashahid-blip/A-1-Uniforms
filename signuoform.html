@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up | A-1 Uniforms</title>
+<link rel="shortcut icon" href="logo4.png" type="image/x-icon">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 50%, #2c3e50 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Particles */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(243, 156, 18, 0.3);
+    border-radius: 50%;
+    animation: float 20s infinite;
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 25s; }
+.particle:nth-child(2) { left: 20%; animation-delay: 2s; animation-duration: 20s; }
+.particle:nth-child(3) { left: 30%; animation-delay: 4s; animation-duration: 28s; }
+.particle:nth-child(4) { left: 40%; animation-delay: 1s; animation-duration: 22s; }
+.particle:nth-child(5) { left: 50%; animation-delay: 3s; animation-duration: 24s; }
+.particle:nth-child(6) { left: 60%; animation-delay: 5s; animation-duration: 26s; }
+.particle:nth-child(7) { left: 70%; animation-delay: 2s; animation-duration: 21s; }
+.particle:nth-child(8) { left: 80%; animation-delay: 4s; animation-duration: 23s; }
+.particle:nth-child(9) { left: 90%; animation-delay: 1s; animation-duration: 27s; }
+.particle:nth-child(10) { left: 15%; animation-delay: 3s; animation-duration: 19s; }
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* CARD */
+.signup-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 35px;
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: cardPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.signup-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #f39c12, #e67e22, #f39c12);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes cardPop {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px) rotateX(10deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotateX(0);
+    }
+}
+
+/* Logo Section */
+.logo-section {
+    text-align: center;
+    margin-bottom: 25px;
+    animation: fadeInDown 0.8s ease 0.3s both;
+}
+
+.logo-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    box-shadow: 0 10px 30px rgba(44, 62, 80, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.logo-icon i {
+    font-size: 30px;
+    color: #f39c12;
+}
+
+.signup-card h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 26px;
+}
+
+.signup-card .subtitle {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Social Login Buttons */
+.social-login {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.social-btn {
+    flex: 1;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.social-btn.google:hover {
+    border-color: #db4437;
+    background: linear-gradient(135deg, #fff, #fff5f5);
+}
+
+.social-btn.facebook:hover {
+    border-color: #4267b2;
+    background: linear-gradient(135deg, #fff, #f5f7ff);
+}
+
+.social-btn.apple:hover {
+    border-color: #000;
+    background: linear-gradient(135deg, #fff, #f5f5f5);
+}
+
+.social-btn img {
+    width: 22px;
+    height: 22px;
+}
+
+.google-icon {
+    background: conic-gradient(from 180deg, #db4437 0deg, #f4b400 90deg, #0f9d58 180deg, #4285f4 270deg, #db4437 360deg);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 20px;
+}
+
+.facebook-icon {
+    color: #4267b2;
+    font-size: 20px;
+}
+
+.apple-icon {
+    color: #000;
+    font-size: 20px;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    animation: fadeIn 0.8s ease 0.5s both;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ddd, transparent);
+}
+
+.divider span {
+    padding: 0 15px;
+    color: #999;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* INPUTS */
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease both;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.5s; }
+.form-group:nth-child(2) { animation-delay: 0.6s; }
+.form-group:nth-child(3) { animation-delay: 0.7s; }
+.form-group:nth-child(4) { animation-delay: 0.8s; }
+
+.form-group .icon {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    transform: translateY(-50%);
+    color: #bbb;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.form-group .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    color: #bbb;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.form-group .toggle-password:hover {
+    color: #f39c12;
+}
+
+.form-control {
+    height: 52px;
+    padding-left: 50px;
+    padding-right: 50px;
+    border-radius: 14px;
+    border: 2px solid #e8e8e8;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.15);
+    border-color: #f39c12;
+    background: #fff;
+}
+
+.form-control:focus + .icon,
+.form-control:not(:placeholder-shown) + .icon {
+    color: #f39c12;
+}
+
+.form-control.error {
+    border-color: #e74c3c !important;
+    background: #fff5f5;
+    animation: shake 0.5s ease;
+}
+
+.form-control.success {
+    border-color: #27ae60 !important;
+    background: #f0fff4;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+/* Password Strength Section */
+.password-section {
+    position: relative;
+}
+
+.password-requirements {
+    background: #fef9f0;
+    border: 1px solid #f39c12;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+    display: none;
+    animation: slideDown 0.3s ease;
+}
+
+.password-requirements.show {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.password-requirements h6 {
+    font-size: 13px;
+    color: #2c3e50;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.requirement:last-child {
+    margin-bottom: 0;
+}
+
+.requirement i {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all 0.3s ease;
+}
+
+.requirement.invalid i {
+    background: #fee;
+    color: #e74c3c;
+}
+
+.requirement.valid i {
+    background: #e8f8f0;
+    color: #27ae60;
+}
+
+.requirement.valid {
+    color: #27ae60;
+}
+
+/* Password Strength Bar */
+.strength-bar-container {
+    margin-top: 12px;
+}
+
+.strength-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.strength-text {
+    font-weight: 600;
+}
+
+.strength-bar {
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    transition: all 0.4s ease;
+}
+
+.strength-fill.weak { width: 25%; background: #e74c3c; }
+.strength-fill.fair { width: 50%; background: #f39c12; }
+.strength-fill.good { width: 75%; background: #3498db; }
+.strength-fill.strong { width: 100%; background: #27ae60; }
+
+/* Error Message */
+.error-message {
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 8px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    animation: fadeInUp 0.3s ease;
+}
+
+.error-message i {
+    font-size: 14px;
+}
+
+.error-message.show {
+    display: flex;
+}
+
+/* Terms Checkbox */
+.terms-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 25px 0;
+    animation: fadeInUp 0.8s ease 0.9s both;
+}
+
+.custom-checkbox {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    margin-top: 2px;
+}
+
+.custom-checkbox.checked {
+    background: #f39c12;
+    border-color: #f39c12;
+}
+
+.custom-checkbox i {
+    color: #fff;
+    font-size: 11px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+}
+
+.custom-checkbox.checked i {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.terms-text {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.terms-text a {
+    color: #f39c12;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.terms-text a:hover {
+    color: #e67e22;
+    text-decoration: underline;
+}
+
+/* BUTTON */
+.btn-signup {
+    width: 100%;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease 1s both;
+}
+
+.btn-signup::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: all 0.6s ease;
+}
+
+.btn-signup:hover::before {
+    left: 100%;
+}
+
+.btn-signup:hover {
+    background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(243, 156, 18, 0.4);
+}
+
+.btn-signup:active {
+    transform: translateY(-1px);
+}
+
+.btn-signup:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-signup .btn-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-signup .spinner {
+    display: none;
+}
+
+.btn-signup.loading .btn-text {
+    display: none;
+}
+
+.btn-signup.loading .spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* SUCCESS MESSAGE */
+.success-container {
+    display: none;
+    text-align: center;
+    padding: 30px 0;
+    animation: fadeInUp 0.6s ease;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes successPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.success-icon i {
+    font-size: 35px;
+    color: #fff;
+}
+
+.success-container h3 {
+    color: #27ae60;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.success-container p {
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.btn-continue {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: #fff;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-continue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(44, 62, 80, 0.3);
+}
+
+/* EXTRA */
+.extra-text {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 25px;
+    color: #7f8c8d;
+    animation: fadeInUp 0.8s ease 1.1s both;
+}
+
+.extra-text a {
+    color: #f39c12;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.extra-text a:hover {
+    color: #e67e22;
+    text-decoration: underline;
+}
+
+/* Saved Users Display */
+.saved-users {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    display: none;
+}
+
+.saved-users h6 {
+    font-size: 13px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.saved-user-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background: #fff;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.saved-user-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Toast Notification */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.toast {
+    background: #2c3e50;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    animation: slideInRight 0.5s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.toast.success {
+    border-left: 4px solid #27ae60;
+}
+
+.toast.error {
+    border-left: 4px solid #e74c3c;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    body {
+        padding: 15px;
+    }
+    
+    .signup-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    
+    .signup-card h2 {
+        font-size: 22px;
+    }
+    
+    .social-login {
+        flex-direction: column;
+    }
+    
+    .social-btn {
+        width: 100%;
+    }
+    
+    .social-btn span {
+        display: inline;
+    }
+    
+    .form-control {
+        height: 48px;
+        font-size: 14px;
+    }
+    
+    .btn-signup {
+        height: 50px;
+    }
+    
+    .logo-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .logo-icon i {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .signup-card {
+        padding: 25px 15px;
+    }
+    
+    .password-requirements {
+        padding: 12px;
+    }
+    
+    .terms-text {
+        font-size: 12px;
+    }
+}
+
+/* Large screens */
+@media (min-width: 992px) {
+    .signup-card {
+        max-width: 480px;
+        padding: 45px 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Particles -->
+<div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="signup-card">
+    <!-- Logo Section -->
+    <div class="logo-section">
+        <div class="logo-icon">
+            <i class="fas fa-user-plus"></i>
+        </div>
+        <h2>Create Account</h2>
+        <p class="subtitle">Join A-1 Uniforms family today</p>
+    </div>
+
+    <!-- Social Login -->
+    <div class="social-login">
+        <button type="button" class="social-btn google" id="googleBtn">
+            <i class="fab fa-google google-icon"></i>
+            <span>Google</span>
+        </button>
+        <button type="button" class="social-btn facebook" id="facebookBtn">
+            <i class="fab fa-facebook-f facebook-icon"></i>
+            <span>Facebook</span>
+        </button>
+        <button type="button" class="social-btn apple" id="appleBtn">
+            <i class="fab fa-apple apple-icon"></i>
+            <span>Apple</span>
+        </button>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider">
+        <span>or sign up with email</span>
+    </div>
+
+    <!-- Signup Form -->
+    <form id="signupForm">
+        <!-- Full Name -->
+        <div class="form-group">
+            <input type="text" class="form-control" id="name" placeholder="Full Name" autocomplete="name">
+            <i class="fas fa-user icon"></i>
+            <div class="error-message" id="nameError">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Please enter your full name</span>
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <input type="email" class="form-control" id="email" placeholder="Email Address" autocomplete="email">
+            <i class="fas fa-envelope icon"></i>
+            <div class="error-message" id="emailError">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Please enter a valid email address</span>
+            </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+            <input type="tel" class="form-control" id="phone" placeholder="Phone Number" autocomplete="tel">
+            <i class="fas fa-phone icon"></i>
+            <div class="error-message" id="phoneError">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Please enter a valid phone number</span>
+            </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group password-section">
+            <input type="password" class="form-control" id="password" placeholder="Create Password">
+            <i class="fas fa-lock icon"></i>
+            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+            
+            <!-- Password Requirements -->
+            <div class="password-requirements" id="passwordRequirements">
+                <h6><i class="fas fa-shield-alt"></i> Password Requirements:</h6>
+                
+                <div class="requirement invalid" id="reqLength">
+                    <i class="fas fa-times"></i>
+                    <span>At least 8 characters</span>
+                </div>
+                
+                <div class="requirement invalid" id="reqUppercase">
+                    <i class="fas fa-times"></i>
+                    <span>At least one uppercase letter (A-Z)</span>
+                </div>
+                
+                <div class="requirement invalid" id="reqLowercase">
+                    <i class="fas fa-times"></i>
+                    <span>At least one lowercase letter (a-z)</span>
+                </div>
+                
+                <div class="requirement invalid" id="reqNumber">
+                    <i class="fas fa-times"></i>
+                    <span>At least one number (0-9)</span>
+                </div>
+                
+                <div class="requirement invalid" id="reqSpecial">
+                    <i class="fas fa-times"></i>
+                    <span>At least one special character (@#$%^&*!)</span>
+                </div>
+
+                <!-- Strength Bar -->
+                <div class="strength-bar-container">
+                    <div class="strength-label">
+                        <span>Password Strength:</span>
+                        <span class="strength-text" id="strengthText">Too Weak</span>
+                    </div>
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-message" id="passwordError">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Password does not meet requirements</span>
+            </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+            <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password">
+            <i class="fas fa-lock icon"></i>
+            <i class="fas fa-eye toggle-password" id="toggleConfirmPassword"></i>
+            <div class="error-message" id="confirmPasswordError">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Passwords do not match</span>
+            </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="terms-group">
+            <div class="custom-checkbox" id="termsCheckbox">
+                <i class="fas fa-check"></i>
+            </div>
+            <p class="terms-text">
+                I agree to the <a href="#">Terms of Service</a> and 
+                <a href="#">Privacy Policy</a> of A-1 Uniforms
+            </p>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-signup" id="submitBtn">
+            <span class="btn-text">
+                <i class="fas fa-user-plus"></i>
+                Create Account
+            </span>
+            <span class="spinner"></span>
+        </button>
+
+        <!-- Extra Text -->
+        <div class="extra-text">
+            Already have an account? <a href="Sign In.html">Sign In</a>
+        </div>
+    </form>
+
+    <!-- Success Message -->
+    <div class="success-container" id="successContainer">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <h3>Account Created! 🎉</h3>
+        <p>Welcome to A-1 Uniforms family. Your account has been created successfully.</p>
+        <button class="btn-continue" onclick="location.reload()">
+            <i class="fas fa-arrow-right"></i> Continue to Login
+        </button>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    
+    // Password visibility toggle
+    $('#togglePassword').click(function() {
+        const passwordField = $('#password');
+        const type = passwordField.attr('type') === 'password' ? 'text' : 'password';
+        passwordField.attr('type', type);
+        $(this).toggleClass('fa-eye fa-eye-slash');
+    });
+
+    $('#toggleConfirmPassword').click(function() {
+        const confirmField = $('#confirmPassword');
+        const type = confirmField.attr('type') === 'password' ? 'text' : 'password';
+        confirmField.attr('type', type);
+        $(this).toggleClass('fa-eye fa-eye-slash');
+    });
+
+    // Terms checkbox toggle
+    $('#termsCheckbox').click(function() {
+        $(this).toggleClass('checked');
+    });
+
+    // Show password requirements on focus
+    $('#password').on('focus', function() {
+        $('#passwordRequirements').addClass('show');
+    });
+
+    // Password validation in real-time
+    $('#password').on('input', function() {
+        const password = $(this).val();
+        validatePasswordRequirements(password);
+    });
+
+    function validatePasswordRequirements(password) {
+        let strength = 0;
+        
+        // Check length (minimum 8 characters)
+        const hasLength = password.length >= 8;
+        updateRequirement('#reqLength', hasLength);
+        if (hasLength) strength++;
+
+        // Check uppercase (A-Z)
+        const hasUppercase = /[A-Z]/.test(password);
+        updateRequirement('#reqUppercase', hasUppercase);
+        if (hasUppercase) strength++;
+
+        // Check lowercase (a-z)
+        const hasLowercase = /[a-z]/.test(password);
+        updateRequirement('#reqLowercase', hasLowercase);
+        if (hasLowercase) strength++;
+
+        // Check numbers (0-9)
+        const hasNumber = /[0-9]/.test(password);
+        updateRequirement('#reqNumber', hasNumber);
+        if (hasNumber) strength++;
+
+        // Check special characters
+        const hasSpecial = /[@#$%^&*!~`()_+=\[\]{}|;:'",.<>?/\\-]/.test(password);
+        updateRequirement('#reqSpecial', hasSpecial);
+        if (hasSpecial) strength++;
+
+        // Update strength bar
+        updateStrengthBar(strength);
+
+        // Update input styling
+        if (password.length === 0) {
+            $('#password').removeClass('error success');
+            $('#passwordError').removeClass('show');
+        } else if (strength === 5) {
+            $('#password').removeClass('error').addClass('success');
+            $('#passwordError').removeClass('show');
+        } else {
+            $('#password').removeClass('success').addClass('error');
+            $('#passwordError').addClass('show');
+        }
+
+        return strength === 5;
+    }
+
+    function updateRequirement(selector, isValid) {
+        const $req = $(selector);
+        if (isValid) {
+            $req.removeClass('invalid').addClass('valid');
+            $req.find('i').removeClass('fa-times').addClass('fa-check');
+        } else {
+            $req.removeClass('valid').addClass('invalid');
+            $req.find('i').removeClass('fa-check').addClass('fa-times');
+        }
+    }
+
+    function updateStrengthBar(strength) {
+        const $fill = $('#strengthFill');
+        const $text = $('#strengthText');
+        
+        $fill.removeClass('weak fair good strong');
+        
+        switch(strength) {
+            case 0:
+            case 1:
+                $fill.addClass('weak');
+                $text.text('Too Weak').css('color', '#e74c3c');
+                break;
+            case 2:
+                $fill.addClass('fair');
+                $text.text('Fair').css('color', '#f39c12');
+                break;
+            case 3:
+            case 4:
+                $fill.addClass('good');
+                $text.text('Good').css('color', '#3498db');
+                break;
+            case 5:
+                $fill.addClass('strong');
+                $text.text('Strong 💪').css('color', '#27ae60');
+                break;
+        }
+    }
+
+    // Real-time validation for other fields
+    $('#name').on('input', function() {
+        const name = $(this).val().trim();
+        if (name.length >= 2) {
+            $(this).removeClass('error').addClass('success');
+            $('#nameError').removeClass('show');
+        } else if (name.length > 0) {
+            $(this).removeClass('success').addClass('error');
+            $('#nameError').addClass('show');
+        } else {
+            $(this).removeClass('error success');
+            $('#nameError').removeClass('show');
+        }
+    });
+
+    $('#email').on('input', function() {
+        const email = $(this).val().trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailRegex.test(email)) {
+            $(this).removeClass('error').addClass('success');
+            $('#emailError').removeClass('show');
+        } else if (email.length > 0) {
+            $(this).removeClass('success').addClass('error');
+            $('#emailError').addClass('show');
+        } else {
+            $(this).removeClass('error success');
+            $('#emailError').removeClass('show');
+        }
+    });
+
+    $('#phone').on('input', function() {
+        const phone = $(this).val().trim();
+        const phoneRegex = /^[\d\s\-+()]{10,}$/;
+        if (phoneRegex.test(phone)) {
+            $(this).removeClass('error').addClass('success');
+            $('#phoneError').removeClass('show');
+        } else if (phone.length > 0) {
+            $(this).removeClass('success').addClass('error');
+            $('#phoneError').addClass('show');
+        } else {
+            $(this).removeClass('error success');
+            $('#phoneError').removeClass('show');
+        }
+    });
+
+    $('#confirmPassword').on('input', function() {
+        const confirmPass = $(this).val();
+        const password = $('#password').val();
+        if (confirmPass === password && confirmPass.length > 0) {
+            $(this).removeClass('error').addClass('success');
+            $('#confirmPasswordError').removeClass('show');
+        } else if (confirmPass.length > 0) {
+            $(this).removeClass('success').addClass('error');
+            $('#confirmPasswordError').addClass('show');
+        } else {
+            $(this).removeClass('error success');
+            $('#confirmPasswordError').removeClass('show');
+        }
+    });
+
+    // Form submission
+    $('#signupForm').submit(function(e) {
+        e.preventDefault();
+
+        const name = $('#name').val().trim();
+        const email = $('#email').val().trim();
+        const phone = $('#phone').val().trim();
+        const password = $('#password').val();
+        const confirmPassword = $('#confirmPassword').val();
+        const termsAccepted = $('#termsCheckbox').hasClass('checked');
+
+        let isValid = true;
+
+        // Validate name
+        if (name.length < 2) {
+            $('#name').addClass('error');
+            $('#nameError').addClass('show');
+            isValid = false;
+        }
+
+        // Validate email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            $('#email').addClass('error');
+            $('#emailError').addClass('show');
+            isValid = false;
+        }
+
+        // Validate phone
+        const phoneRegex = /^[\d\s\-+()]{10,}$/;
+        if (!phoneRegex.test(phone)) {
+            $('#phone').addClass('error');
+            $('#phoneError').addClass('show');
+            isValid = false;
+        }
+
+        // Validate password
+        if (!validatePasswordRequirements(password)) {
+            $('#password').addClass('error');
+            $('#passwordError').addClass('show');
+            isValid = false;
+        }
+
+        // Validate confirm password
+        if (password !== confirmPassword) {
+            $('#confirmPassword').addClass('error');
+            $('#confirmPasswordError').addClass('show');
+            isValid = false;
+        }
+
+        // Check terms
+        if (!termsAccepted) {
+            showToast('Please accept the Terms of Service', 'error');
+            isValid = false;
+        }
+
+        if (!isValid) {
+            showToast('Please fix the errors above', 'error');
+            return;
+        }
+
+        // Show loading state
+        const $btn = $('#submitBtn');
+        $btn.addClass('loading').prop('disabled', true);
+
+        // Simulate API call
+        setTimeout(function() {
+            // Save to Local Storage
+            saveToLocalStorage(name, email, phone, password);
+
+            // Show success
+            $btn.removeClass('loading').prop('disabled', false);
+            $('#signupForm').fadeOut(300, function() {
+                $('#successContainer').fadeIn(300);
+            });
+
+            showToast('Account created successfully!', 'success');
+
+        }, 2000);
+    });
+
+    // Save to Local Storage
+    function saveToLocalStorage(name, email, phone, password) {
+        // Get existing users or create empty array
+        let users = JSON.parse(localStorage.getItem('a1uniforms_users')) || [];
+        
+        // Create new user object
+        const newUser = {
+            id: Date.now(),
+            name: name,
+            email: email,
+            phone: phone,
+            password: btoa(password), // Base64 encode password (not secure, just for demo)
+            createdAt: new Date().toISOString()
+        };
+
+        // Check if email already exists
+        const existingUser = users.find(u => u.email === email);
+        if (existingUser) {
+            showToast('Email already registered!', 'error');
+            return false;
+        }
+
+        // Add new user
+        users.push(newUser);
+        localStorage.setItem('a1uniforms_users', JSON.stringify(users));
+
+        // Save current session
+        localStorage.setItem('a1uniforms_currentUser', JSON.stringify(newUser));
+
+        console.log('User saved to localStorage:', newUser);
+        console.log('All users:', users);
+
+        return true;
+    }
+
+    // Toast notification
+    function showToast(message, type) {
+        const toast = $(`
+            <div class="toast ${type}">
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                <span>${message}</span>
+            </div>
+        `);
+        
+        $('#toastContainer').append(toast);
+
+        setTimeout(function() {
+            toast.fadeOut(300, function() {
+                $(this).remove();
+            });
+        }, 4000);
+    }
+
+    // Social login buttons (demo)
+    $('.social-btn').click(function() {
+        const provider = $(this).hasClass('google') ? 'Google' : 
+                         $(this).hasClass('facebook') ? 'Facebook' : 'Apple';
+        showToast(`${provider} login coming soon!`, 'success');
+    });
+
+    // Load and display saved users count (for demo)
+    function displaySavedUsers() {
+        const users = JSON.parse(localStorage.getItem('a1uniforms_users')) || [];
+        if (users.length > 0) {
+            console.log(`Total registered users: ${users.length}`);
+        }
+    }
+    displaySavedUsers();
+
+});
+function loginUser() {
+    localStorage.setItem("isLoggedIn", "true");
+    window.location.href = "checkout.html";
+}
+
+
+</script>
+
+</body>
+</html>

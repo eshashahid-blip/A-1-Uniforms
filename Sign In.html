@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In | A-1 Uniform</title>
+<link rel="shortcut icon" href="logo4.png" type="image/x-icon">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    background:#f4f6f8;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* CARD */
+.login-card{
+    background:#ffffff;
+    width:360px;
+    padding:35px 30px;
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* TITLE */
+.login-card h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:25px;
+}
+
+/* INPUT */
+.input-box{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.input-box i{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#f39c12;
+    font-size:16px;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px 14px 12px 42px;
+    border-radius:30px;
+    border:1px solid #ccc;
+    outline:none;
+    font-size:14px;
+}
+
+.input-box input:focus{
+    border-color:#f39c12;
+}
+
+/* BUTTON */
+.login-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:#2c3e50;
+    color:#ffffff;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#f39c12;
+    color:#2c3e50;
+}
+
+/* EXTRA */
+.extra{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.extra a{
+    color:#f39c12;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.extra a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <h2>Sign In</h2>
+
+    <form>
+        <div class="input-box">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required>
+        </div>
+
+        <button class="login-btn">Login</button>
+
+        <div class="extra">
+            <p>Don't have an account? <a href="signuoform.html">Sign Up</a></p>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

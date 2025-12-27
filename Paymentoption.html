@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>A1 Uniforms | Secure Payment</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+           background-color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            color: #ecf0f1;
+        }
+
+    .promo-bar {
+            background-color: #f39c12;
+            color: #fff;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: bold;
+            font-size: 14px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .promo-bar span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll 15s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+.navbar {
+    background-color: #2c3e50;
+    height: 80px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 25px;
+}
+
+.navbar-logo {
+    display: flex;
+    justify-content: center;
+}
+
+.navbar-logo img {
+    height: 60px;
+}
+
+.navbar-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.navbar-links a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: #f39c12;
+}
+
+.navbar {
+    background-color: #2c3e50;
+    height: 80px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 0 25px;
+}
+
+/* Logo thora left */
+.navbar-logo {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.navbar-logo img {
+    height: 60px;
+}
+
+/* Menu exact center */
+.navbar-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.navbar-links a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.navbar-links a:hover {
+    color: #f39c12;
+}
+
+/* Icons full right */
+.navbar-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    align-items: center;
+}
+
+.navbar-right a {
+    color: #ecf0f1;
+    font-size: 20px;
+}
+
+.navbar-right a:hover {
+    color: #f39c12;
+}
+
+
+
+        .navbar-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .navbar-right a {
+            color: #ecf0f1;
+            font-size: 20px;
+        }
+
+        .navbar-right a:hover {
+            color: #f39c12;
+        }
+
+        /* Payment Card */
+        .payment-card {
+            background: #ffffff;
+            color: #2c3e50;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .payment-option {
+            border: 2px solid #f39c12;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-bottom: 15px;
+        }
+
+        .payment-option:hover {
+            background-color: #f39c12;
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .payment-option i {
+            font-size: 30px;
+            margin-right: 15px;
+        }
+
+        .btn-pay {
+            background: #f39c12;
+            color: #fff;
+            font-size: 18px;
+            border-radius: 30px;
+            padding: 10px 40px;
+            transition: 0.3s;
+        }
+
+        .btn-pay:hover {
+            background: #d68910;
+            transform: scale(1.05);
+        }
+
+       /* FOOTER */
+        .footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 60px 8% 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            color: #f39c12;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col a:hover {
+            color: #f39c12;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .footer-col i {
+            color: #f39c12;
+            margin-right: 8px;
+        }
+
+        /* SOCIAL */
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: #ecf0f1;
+            font-size: 18px;
+        }
+
+        .social-icons a:hover {
+            color: #f39c12;
+        }
+
+        /* FOOTER BOTTOM */
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(243, 156, 18, 0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-bottom-left img {
+            height: 45px;
+        }
+
+        .footer-bottom-left p {
+            font-size: 14px;
+        }
+
+        /* PAYMENT */
+        .payment-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .payment-icons a {
+            background: #fff;
+            padding: 6px 8px;
+            border-radius: 6px;
+        }
+
+        .payment-icons img {
+            height: 18px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .navbar-links {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .footer-bottom-left {
+                flex-direction: column;
+            }
+        }
+        /* ===== PRODUCTS DROPDOWN ===== */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropbtn {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.nav-dropbtn:hover {
+    color: #f39c12;
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #2c3e50;
+    min-width: 220px;
+    border-radius: 10px;
+    padding: 10px 0;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    z-index: 1000;
+}
+
+.nav-dropdown-menu a {
+    padding: 10px 18px;
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-dropdown-menu a:hover {
+    background-color: #34495e;
+    color: #f39c12;
+}
+
+/* hover effect */
+.nav-dropdown:hover .nav-dropdown-menu {
+    display: flex;
+}
+
+    </style>
+</head>
+
+<body>
+
+ <div class="promo-bar">
+        <span>🔥 Up to 50% OFF on all items! Limited Time Offer! Shop Now! 🔥</span>
+    </div>
+
+   <div class="navbar">
+    <div class="navbar-logo">
+        <img src="logo4.png" alt="A-1 Uniform Logo">
+    </div>
+
+    <div class="navbar-links">
+        <a href="./index.html">Home</a>
+        <a href="About us page.html">About</a>
+        <a href="feedbackpage.html">Feedback</a>
+        <a href="contactuspage.html">Contact Us</a>
+
+        <!-- PRODUCTS DROPDOWN -->
+        <div class="nav-dropdown">
+            <a href="#" class="nav-dropbtn">
+                Products <i class="fa-solid fa-angle-down"></i>
+            </a>
+
+            <div class="nav-dropdown-menu">
+                <a href="shirts.html">Shirts</a>
+                <a href="skirts.html">Skirts</a>
+                <a href="frocks.html">Frocks</a>
+                <a href="pt-tshirts.html">P.T. T-Shirts</a>
+                <a href="pt-shorts.html">P.T. Shorts</a>
+                <a href="pt-trackpants.html">P.T. Track Pants</a>
+                <a href="belts.html">Belts</a>
+                <a href="ties.html">Ties</a>
+                <a href="socks.html">Socks</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="navbar-right">
+        <a href="signuoform.html" title="Sign Up">
+            <i class="fa-solid fa-user-plus"></i>
+        </a>
+        <a href="#" title="Shopping Cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+    </div>
+</div>
+
+<!-- PAYMENT SECTION -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="payment-card">
+                <h2 class="text-center mb-4 text-warning">
+                    <i class="fa-solid fa-lock"></i> Secure Payment
+                </h2>
+
+                <!-- Payment Options -->
+                <div class="payment-option" data-method="Card">
+                    <i class="fa-solid fa-credit-card"></i>
+                    Credit / Debit Card
+                </div>
+
+                <div class="payment-option" data-method="UPI">
+                    <i class="fa-brands fa-google-pay"></i>
+                    UPI (Google Pay / PhonePe / Paytm)
+                </div>
+
+                <div class="payment-option" data-method="NetBanking">
+                    <i class="fa-solid fa-building-columns"></i>
+                    Net Banking
+                </div>
+
+                <div class="payment-option" data-method="COD">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    Cash on Delivery
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-pay">Proceed to Pay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- HELP -->
+            <div class="footer-col">
+                <h4>Help</h4>
+                <a href="contactuspage.html">Contact Us</a>
+                <a href="Faqspage.html">FAQs</a>
+                <a href="reviews.html">Reviews</a>
+                <a href="Paymentoption.html">Payment Options</a>
+            </div>
+
+            <!-- ABOUT -->
+            <div class="footer-col">
+                <h4>About</h4>
+                <a href="About us page.html">About Us</a>
+                <a href="terms & Conditions.html">Terms & Conditions</a>
+                <a href="privacy policy.html">Privacy Policy</a>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-col contact">
+                <h4>Contact A-1 Uniform</h4>
+                <p><i class="fa-solid fa-location-dot"></i>
+                    A-1 Uniforms, Main Road, Karachi, Pakistan
+                </p>
+                <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+                <p><i class="fa-solid fa-envelope"></i> info@a1uniforms.com</p>
+
+                <h4 style="margin-top:20px;">Get Social</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- BOTTOM BAR -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-left">
+                <img src="logo.png" alt="A-1 Uniform Logo">
+                <p>© 2025 A-1 Uniforms. All Rights Reserved.</p>
+            </div>
+            <div class="footer-bottom-right payment-icons">
+
+
+                <div class="payment-icons">
+                    <a href="Paymentoption.html" title="Visa">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+                    </a>
+
+                    <a href="Paymentoption.html" title="MasterCard">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                            alt="MasterCard">
+                    </a>
+
+                    <a href="Paymentoption.html" title="PayPal">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+                    </a>
+
+                    <a href="Paymentoption.html" title="American Express">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg"
+                            alt="American Express">
+                    </a>
+                </div>
+
+
+    </footer>
+
+<script>
+    $(document).ready(function(){
+        let selectedPayment = "";
+
+        $(".payment-option").click(function(){
+            $(".payment-option").css("background","#fff").css("color","#2c3e50");
+            $(this).css("background","#f39c12").css("color","#fff");
+            selectedPayment = $(this).data("method");
+        });
+
+        $(".btn-pay").click(function(){
+            if(selectedPayment === ""){
+                alert("Please select a payment method!");
+            } else {
+                alert("Payment Method Selected: " + selectedPayment + "\nOrder Successfully Placed!");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
